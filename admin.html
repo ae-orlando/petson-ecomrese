@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Admin dashboard for Petson Clothing & Shoe Palace." />
+  <title>Admin — Petson Clothing & Shoe Palace</title>
+        <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="section">
+    <div class="container">
+      <div id="loginView" class="login-card card">
+        <div class="card-body">
+          <h2 style="margin-bottom:4px">Admin login</h2>
+          <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Demo credentials: admin / petson123</p>
+          <div class="form-group"><label>Username</label><input id="u" class="form-control" /></div>
+          <div class="form-group"><label>Password</label><input id="pw" type="password" class="form-control" /></div>
+          <button id="loginBtn" class="btn btn-primary" style="width:100%">Sign in</button>
+          <p id="loginErr" style="color:var(--danger);margin-top:8px;display:none">Invalid credentials.</p>
+        </div>
+      </div>
+
+      <div id="adminView" style="display:none">
+        <h1 class="page-title">Admin dashboard</h1>
+        <p class="page-sub">Manage catalogue, inventory and orders.</p>
+        <div class="admin-layout">
+          <aside class="admin-sidebar">
+            <a href="#" data-panel="overview" class="active">Overview</a>
+            <a href="#" data-panel="products">Products</a>
+            <a href="#" data-panel="orders">Orders</a>
+            <a href="#" data-panel="inventory">Inventory</a>
+            <a href="#" id="logoutBtn">Logout</a>
+          </aside>
+          <div>
+            <div id="panel-overview" class="admin-panel active"></div>
+            <div id="panel-products" class="admin-panel"></div>
+            <div id="panel-orders" class="admin-panel"></div>
+            <div id="panel-inventory" class="admin-panel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <h3 id="modalTitle">Add product</h3>
+      <form id="productForm">
+        <input type="hidden" name="id" />
+        <div class="form-group"><label>Name</label><input class="form-control" name="name" required /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Category</label>
+            <select class="form-control" name="category" required>
+              <option>Men</option><option>Women</option><option>Shoes</option><option>Accessories</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Price (KSh)</label><input type="number" step="1" class="form-control" name="price" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Stock</label><input type="number" class="form-control" name="stock" required /></div>
+          <div class="form-group"><label>Old price (optional, KSh)</label><input type="number" step="1" class="form-control" name="oldPrice" /></div>
+        </div>
+        <div class="form-group"><label>Sizes (comma separated)</label><input class="form-control" name="sizes" required placeholder="S,M,L" /></div>
+        <div class="form-group"><label>Image path</label><input class="form-control" name="image" placeholder="assets/products/example.webp" /></div>
+        <div class="form-group"><label>Description</label><textarea class="form-control" name="desc" rows="3"></textarea></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('productModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

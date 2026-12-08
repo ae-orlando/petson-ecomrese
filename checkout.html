@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Checkout at Petson Clothing & Shoe Palace, Karatina. Pay with M-Pesa or card, or pick up at the shop."
+        />
+        <title>Checkout — Petson Clothing & Shoe Palace</title>
+        <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/base.css" />
+        <link rel="stylesheet" href="css/layout.css" />
+        <link rel="stylesheet" href="css/components.css" />
+        <link rel="stylesheet" href="css/pages.css" />
+    </head>
+    <body>
+        <header id="site-header"></header>
+        <main class="section">
+            <div class="container">
+                <h1 class="page-title">Checkout</h1>
+                <p class="page-sub">Complete your order.</p>
+                <div id="checkoutRoot"></div>
+            </div>
+        </main>
+
+        <div class="modal-backdrop" id="successModal">
+            <div class="modal" style="text-align: center">
+                <div style="font-size: 3rem; margin-bottom: 12px">🎉</div>
+                <h3>Order placed!</h3>
+                <p style="color: var(--muted)">
+                    Thank you for your purchase. Your order number is
+                    <strong id="orderNum"></strong>.
+                </p>
+                <p style="color: var(--muted)" id="orderNote"></p>
+                <a
+                    href="index.html"
+                    class="btn btn-primary"
+                    style="margin-top: 12px"
+                    >Back to home</a
+                >
+            </div>
+        </div>
+
+        <footer id="site-footer"></footer>
+
+        <script src="js/data.js"></script>
+        <script src="js/storage.js"></script>
+        <script src="js/ui.js"></script>
+        <script src="js/checkout.js"></script>
+    </body>
+</html>

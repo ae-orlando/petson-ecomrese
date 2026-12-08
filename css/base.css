@@ -1,0 +1,109 @@
+:root {
+    --bg: #0e0b14;
+    --bg-soft: #17121f;
+    --card: #1e1728;
+    --border: #332944;
+    --text: #f3eef8;
+    --muted: #a99cb8;
+    --accent: #7c3aed;
+    --accent-dark: #6a2bd1;
+    --accent-2: #d4af37;
+    --accent-2-soft: #f0d47a;
+    --success: #3ddc97;
+    --danger: #ff5d5d;
+    --warn: #ffb84d;
+    --radius: 12px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --maxw: 1200px;
+    --font-body:
+        "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
+.container {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 0.5rem;
+}
+h4 {
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+}
+p {
+    margin: 0 0 1rem;
+}
+ul {
+    padding-left: 1.2rem;
+}
+code {
+    background: var(--bg-soft);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+.eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 8px;
+}
