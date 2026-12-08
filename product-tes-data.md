@@ -1,0 +1,3 @@
+- assets/products/polo.jpg — blue polo shirt (Men)
+- assets/products/boots.jpg — beige work boots (Shoes)
+- assets/products/loafers-shiny.jpg — black patent derbies (Shoes)

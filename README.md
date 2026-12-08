@@ -29,6 +29,7 @@ Every page includes a contact-us footer with the phone number, WhatsApp link, lo
 
 Open `index.html` directly, or serve the folder:
 
+on linux:
 ```bash
 python3 -m http.server 8000
 ```
@@ -52,7 +53,6 @@ Username: `admin` · Password: `petson123`
 - Cart, orders and product edits persist in `localStorage` under `petson_*` keys. Clear site data to reset to the seed catalogue.
 - Seed data is versioned (`petson_seed_version`). Bump `DATA_VERSION` in `js/data.js` to push a fresh demo catalogue to returning browsers.
 - The seed catalogue deliberately includes low-stock items and one out-of-stock item so the storefront and admin stock flags can be tested.
-- Prices are in Kenyan shillings and formatted with `Intl.NumberFormat("en-KE")`.
 - Delivery is KSh 200 within Karatina on orders of KSh 2,000 or more, free on orders over KSh 5,000. Shop pickup is always free.
 - Payments are simulated — no real M-Pesa or card transaction takes place.
 - No build step or dependencies.
