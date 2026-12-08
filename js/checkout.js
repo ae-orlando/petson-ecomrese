@@ -1,6 +1,7 @@
 renderLayout("cart");
 
 const root = document.getElementById("checkoutRoot");
+const MIN_DELIVERY = STORE.minDeliveryOrder;
 const FREE_DELIVERY = STORE.freeShippingThreshold;
 let submitting = false;
 
@@ -13,6 +14,7 @@ function render() {
         return;
     }
     const subtotal = Cart.subtotal();
+    const deliverable = canDeliver(subtotal);
     const lines = items
         .map((i) => {
             const p = products.find((x) => x.id === i.productId);
@@ -36,16 +38,17 @@ function render() {
           <h3 style="margin:18px 0 10px">Fulfilment</h3>
           <div class="choice-grid">
             <label class="choice">
-              <input type="radio" name="fulfilment" value="delivery" checked />
+              <input type="radio" name="fulfilment" value="delivery" ${deliverable ? "checked" : "disabled"} />
               <strong>Delivery</strong>
               <span>Karatina town · ${formatMoney(STORE.shippingFee)} (free over ${formatMoney(FREE_DELIVERY)})</span>
             </label>
             <label class="choice">
-              <input type="radio" name="fulfilment" value="pickup" />
+              <input type="radio" name="fulfilment" value="pickup" ${deliverable ? "" : "checked"} />
               <strong>Pickup</strong>
               <span>Collect at our shop in Karatina · free</span>
             </label>
           </div>
+          ${!deliverable ? `<p class="form-hint" style="margin-top:8px">Delivery is available on orders of ${formatMoney(MIN_DELIVERY)} or more. Choose free pickup, or add more items to your cart.</p>` : ""}
           <div id="deliveryFields">
             <div class="form-row">
               <div class="form-group"><label>Town</label><input class="form-control" name="town" value="Karatina" required /></div>
@@ -79,16 +82,16 @@ function render() {
               <div class="form-group"><label>CVC</label><input class="form-control" placeholder="123" name="cvc" required /></div>
             </div>
           </div>
-          <button type="submit" id="placeBtn" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px">Place order · ${formatMoney(subtotal + deliveryFee(subtotal))}</button>
+          <button type="submit" id="placeBtn" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px">Place order · ${formatMoney(subtotal + (deliverable ? deliveryFee(subtotal) : 0))}</button>
         </div>
       </form>
       <div class="summary-card">
         <h3 style="margin-bottom:12px">Order summary</h3>
         ${lines}
         <div class="summary-row" style="margin-top:8px"><span>Subtotal</span><span id="sumSubtotal">${formatMoney(subtotal)}</span></div>
-        <div class="summary-row"><span id="sumFulfilmentLabel">Delivery</span><span id="sumShipping">${formatMoney(deliveryFee(subtotal))}</span></div>
-        <div class="summary-row total"><span>Total</span><span id="sumTotal">${formatMoney(subtotal + deliveryFee(subtotal))}</span></div>
-        <p class="form-hint" style="margin-top:12px">Pickup is free. Delivery within Karatina costs ${formatMoney(STORE.shippingFee)}, and is free on orders over ${formatMoney(FREE_DELIVERY)}.</p>
+        <div class="summary-row"><span id="sumFulfilmentLabel">${deliverable ? "Delivery" : "Pickup"}</span><span id="sumShipping">${deliverable && deliveryFee(subtotal) > 0 ? formatMoney(deliveryFee(subtotal)) : "Free"}</span></div>
+        <div class="summary-row total"><span>Total</span><span id="sumTotal">${formatMoney(subtotal + (deliverable ? deliveryFee(subtotal) : 0))}</span></div>
+        <p class="form-hint" style="margin-top:12px">Pickup is free. Delivery within Karatina costs ${formatMoney(STORE.shippingFee)} on orders of ${formatMoney(MIN_DELIVERY)} or more, and is free over ${formatMoney(FREE_DELIVERY)}.</p>
       </div>
     </div>`;
 
@@ -104,7 +107,7 @@ function render() {
         form.querySelector('input[name="payment"]:checked').value;
 
     function updateTotals() {
-        const isPickup = fulfilment() === "pickup";
+        const isPickup = fulfilment() === "pickup" || !deliverable;
         const shipping = isPickup ? 0 : deliveryFee(subtotal);
         const total = subtotal + shipping;
         document.getElementById("sumFulfilmentLabel").textContent = isPickup
@@ -120,7 +123,7 @@ function render() {
     }
 
     function syncFulfilment() {
-        const isDelivery = fulfilment() === "delivery";
+        const isDelivery = fulfilment() === "delivery" && deliverable;
         deliveryFields.hidden = !isDelivery;
         deliveryFields
             .querySelectorAll("input")
@@ -154,7 +157,7 @@ function render() {
         if (submitting) return;
         const fd = new FormData(form);
         const method = payment();
-        const isDelivery = fulfilment() === "delivery";
+        const isDelivery = fulfilment() === "delivery" && deliverable;
         const phone = String(fd.get("phone")).trim();
 
         if (method === "mpesa") {
@@ -183,7 +186,8 @@ function completeOrder(fd, method, isDelivery, phone) {
     const items = Cart.get();
     const orders = loadOrders();
     const subtotal = Cart.subtotal();
-    const shipping = isDelivery ? deliveryFee(subtotal) : 0;
+    const delivery = isDelivery && canDeliver(subtotal);
+    const shipping = delivery ? deliveryFee(subtotal) : 0;
     const total = subtotal + shipping;
     const newOrder = {
         id: "ORD-" + (1000 + orders.length + 1),
@@ -195,7 +199,7 @@ function completeOrder(fd, method, isDelivery, phone) {
         shipping,
         total,
         payment: method === "mpesa" ? "M-Pesa" : "Card",
-        fulfilment: isDelivery ? "Delivery" : "Pickup",
+        fulfilment: delivery ? "Delivery" : "Pickup",
         notes: fd.get("notes") || "",
         status: "pending",
         date: new Date().toISOString().slice(0, 10),
@@ -213,7 +217,7 @@ function completeOrder(fd, method, isDelivery, phone) {
 
     Cart.clear();
     document.getElementById("orderNum").textContent = newOrder.id;
-    document.getElementById("orderNote").textContent = isDelivery
+    document.getElementById("orderNote").textContent = delivery
         ? `We will call or WhatsApp you on ${phone} to confirm delivery within Karatina.`
         : `We will call or WhatsApp you on ${phone} when your order is ready for pickup at the shop.`;
     openModal("successModal");

@@ -16,13 +16,15 @@ function productCard(p) {
     const oldPrice = p.oldPrice
         ? `<span class="old">${formatMoney(p.oldPrice)}</span>`
         : "";
-    const out =
+    const stockBadge =
         p.stock <= 0
-            ? '<span class="badge badge-out" style="margin-left:6px">Out</span>'
-            : "";
+            ? '<span class="badge badge-out" style="margin-left:6px">Out of stock</span>'
+            : p.stock < 8
+              ? `<span class="badge badge-low" style="margin-left:6px">Only ${p.stock} left</span>`
+              : "";
     return `
     <a href="product.html?id=${p.id}" class="card product-card">
-      <div class="product-thumb" style="background:${thumbBg(p)}">${badge}${out}<img src="${productImage(p)}" alt="${p.name}" loading="lazy" /></div>
+      <div class="product-thumb" style="background:${thumbBg(p)}">${badge}${stockBadge}<img src="${productImage(p)}" alt="${p.name}" loading="lazy" /></div>
       <div class="product-info">
         <div class="product-name">${p.name}</div>
         <div class="product-cat">${p.category}</div>
@@ -36,7 +38,7 @@ function applyFilters() {
     const cat = document.getElementById("cat").value;
     const sort = document.getElementById("sort").value;
     const maxPrice = +priceInput.value;
-    priceVal.textContent = maxPrice.toLocaleString("en-KE");
+    priceVal.textContent = `Up to ${formatMoney(maxPrice)}`;
 
     let list = loadProducts().filter(
         (p) =>

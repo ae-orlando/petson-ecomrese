@@ -101,46 +101,19 @@
     color: var(--text);
 }
 
-/* ---------- Contact band ---------- */
-.contact-band {
-    margin-top: 60px;
-    padding: 34px 0;
-    background:
-        radial-gradient(
-            ellipse at left,
-            rgba(124, 58, 237, 0.22),
-            transparent 65%
-        ),
-        var(--bg-soft);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-}
-.contact-band-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    flex-wrap: wrap;
-}
-.contact-band-copy h2 {
-    font-size: 1.5rem;
-    margin-bottom: 6px;
-}
-.contact-band-copy p {
-    margin-bottom: 8px;
-    color: var(--muted);
-}
-.contact-band-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-/* ---------- Footer ---------- */
+/* ---------- Footer (also carries the contact-us section) ---------- */
 .site-footer {
+    margin-top: 60px;
     padding: 48px 0 20px;
+    border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: 0.9rem;
+}
+.footer-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
 }
 .footer-grid {
     display: grid;
@@ -240,10 +213,6 @@
     }
     .footer-grid {
         grid-template-columns: 1fr;
-    }
-    .contact-band-inner {
-        flex-direction: column;
-        align-items: flex-start;
     }
 }
 /* ---------- Page title ---------- */

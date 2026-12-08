@@ -23,7 +23,7 @@ This website gives the business:
 6. `contact.html` — Phone, WhatsApp, location, opening hours, enquiry form, map
 7. `admin.html` — Admin dashboard (products, orders, inventory)
 
-Every page also includes a contact-us section before the footer.
+Every page includes a contact-us footer with the phone number, WhatsApp link, location, opening hours and Google rating.
 
 ## Run
 
@@ -40,7 +40,7 @@ Then visit http://localhost:8000.
 - **Location:** Karatina, Nyeri County — Google Plus Code `G49F+VGC`
 - **Phone / WhatsApp:** +254 115 115039 (local: 0115 115039)
 - **Hours:** Monday–Saturday, 8:00 AM – 6:00 PM; Sunday closed
-- **Google rating:** 5.0 from 1 review (no written review text is publicly listed)
+- **Google rating:** 5.0 on Google
 - **Email / social media:** none listed — the contact form sends via WhatsApp
 
 ## Admin credentials
@@ -50,14 +50,16 @@ Username: `admin` · Password: `petson123`
 ## Notes
 
 - Cart, orders and product edits persist in `localStorage` under `petson_*` keys. Clear site data to reset to the seed catalogue.
+- Seed data is versioned (`petson_seed_version`). Bump `DATA_VERSION` in `js/data.js` to push a fresh demo catalogue to returning browsers.
+- The seed catalogue deliberately includes low-stock items and one out-of-stock item so the storefront and admin stock flags can be tested.
 - Prices are in Kenyan shillings and formatted with `Intl.NumberFormat("en-KE")`.
-- Delivery is KSh 200 within Karatina, free on orders over KSh 5,000. Shop pickup is always free.
+- Delivery is KSh 200 within Karatina on orders of KSh 2,000 or more, free on orders over KSh 5,000. Shop pickup is always free.
 - Payments are simulated — no real M-Pesa or card transaction takes place.
 - No build step or dependencies.
 
 ## Images
 
-Product photos were sourced from [Unsplash](https://unsplash.com) (free to use under the Unsplash License) and downloaded locally into `assets/products/` so the site works offline. Shop photos in `assets/` were supplied by the business. Replace any product image by dropping a new file into `assets/products/` and updating the `image` field in `js/data.js`.
+Product photos were sourced from [Unsplash](https://unsplash.com) (free to use under the Unsplash License) and downloaded locally into `assets/products/` so the site works offline. Additional product photos for the jackets, sets, boots, loafers, sandals and shoulder bag were supplied locally. Three photos are intentionally left out of the seed catalogue so you can demonstrate the admin "Add product" flow: `polo.jpg`, `boots.jpg` and `loafers-shiny.jpg`. Shop photos in `assets/` were supplied by the business. Replace any product image by dropping a new file into `assets/products/` and updating the `image` field in `js/data.js`.
 
 Photo IDs used (Unsplash):
 

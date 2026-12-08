@@ -247,6 +247,10 @@
 .choice:has(input:checked) strong {
     color: var(--accent-2-soft);
 }
+.choice:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
 /* ---------- Toast ---------- */
 .toast-container {

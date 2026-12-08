@@ -80,7 +80,13 @@ function formatMoney(n) {
     );
 }
 
+// Delivery is only offered from the minimum order value upwards.
+function canDeliver(subtotal) {
+    return subtotal >= STORE.minDeliveryOrder;
+}
+
 // Delivery is free above the threshold, otherwise a flat town-wide fee.
 function deliveryFee(subtotal) {
+    if (!canDeliver(subtotal)) return 0;
     return subtotal >= STORE.freeShippingThreshold ? 0 : STORE.shippingFee;
 }

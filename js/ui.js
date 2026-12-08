@@ -20,33 +20,6 @@ function renderLayout(activePage) {
       </div>`;
     }
 
-    // Compact contact-us section shown on every page except the contact page itself.
-    if (activePage !== "contact") {
-        const footerEl = document.querySelector("#site-footer");
-        if (footerEl && !document.querySelector(".contact-band")) {
-            const band = document.createElement("section");
-            band.className = "contact-band";
-            band.innerHTML = `
-        <div class="container contact-band-inner">
-          <div class="contact-band-copy">
-            <span class="eyebrow">Visit us in ${STORE.town}</span>
-            <h2>${STORE.name}</h2>
-            <p>Plus Code ${STORE.plusCode} · ${STORE.county} · ${STORE.hours} · ${STORE.closed}</p>
-            <div class="google-rating">
-              <span class="stars" aria-hidden="true">★★★★★</span>
-              <span><strong>${STORE.rating}</strong> on Google · ${STORE.reviewCount} review</span>
-            </div>
-          </div>
-          <div class="contact-band-actions">
-            <a class="btn btn-primary" href="tel:${STORE.phoneTel}">Call ${STORE.phoneDisplay}</a>
-            <a class="btn btn-secondary" href="https://wa.me/${STORE.whatsapp}" target="_blank" rel="noopener">WhatsApp us</a>
-            <a class="btn btn-ghost" href="contact.html">Contact page →</a>
-          </div>
-        </div>`;
-            footerEl.parentNode.insertBefore(band, footerEl);
-        }
-    }
-
     const footer = document.querySelector("#site-footer");
     if (footer) {
         footer.className = "site-footer";
@@ -61,7 +34,11 @@ function renderLayout(activePage) {
             <p style="color:var(--muted)">Clothing and shoes for the whole family, right here in ${STORE.town}. Quality pieces, honest prices and friendly service.</p>
             <div class="google-rating">
               <span class="stars" aria-hidden="true">★★★★★</span>
-              <span><strong>${STORE.rating}</strong> on Google · ${STORE.reviewCount} review</span>
+              <span><strong>${STORE.rating}</strong> on Google</span>
+            </div>
+            <div class="footer-actions">
+              <a class="btn btn-primary btn-sm" href="tel:${STORE.phoneTel}">Call ${STORE.phoneDisplay}</a>
+              <a class="btn btn-secondary btn-sm" href="https://wa.me/${STORE.whatsapp}" target="_blank" rel="noopener">WhatsApp us</a>
             </div>
           </div>
           <div>
@@ -83,11 +60,11 @@ function renderLayout(activePage) {
             </ul>
           </div>
           <div>
-            <h4>Help</h4>
+            <h4>Contact us</h4>
             <ul style="list-style:none;padding:0">
               <li><a href="tel:${STORE.phoneTel}">${STORE.phoneDisplay}</a></li>
-              <li><a href="https://wa.me/${STORE.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>
-              <li><a href="contact.html">Contact us</a></li>
+              <li><a href="https://wa.me/${STORE.whatsapp}" target="_blank" rel="noopener">WhatsApp us</a></li>
+              <li><a href="contact.html">Contact page</a></li>
               <li><a href="contact.html#visit">Delivery &amp; pickup</a></li>
             </ul>
           </div>

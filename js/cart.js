@@ -11,6 +11,7 @@ function render() {
         return;
     }
     const subtotal = Cart.subtotal();
+    const deliverable = canDeliver(subtotal);
     const shipping = deliveryFee(subtotal);
     const total = subtotal + shipping;
     const lines = items
@@ -44,12 +45,12 @@ function render() {
       <div class="summary-card">
         <h3 style="margin-bottom:12px">Order summary</h3>
         <div class="summary-row"><span>Subtotal</span><span>${formatMoney(subtotal)}</span></div>
-        <div class="summary-row"><span>Delivery</span><span>${shipping === 0 ? "Free" : formatMoney(shipping)}</span></div>
-        ${subtotal < STORE.freeShippingThreshold ? `<div style="font-size:.8rem;color:var(--muted);margin-bottom:8px">Add ${formatMoney(STORE.freeShippingThreshold - subtotal)} more for free delivery, or choose free pickup at checkout.</div>` : ""}
+        <div class="summary-row"><span>Delivery</span><span>${!deliverable ? "Pickup only" : shipping === 0 ? "Free" : formatMoney(shipping)}</span></div>
+        ${!deliverable ? `<div style="font-size:.8rem;color:var(--muted);margin-bottom:8px">Delivery is available on orders of ${formatMoney(STORE.minDeliveryOrder)} or more. Choose free pickup at checkout.</div>` : ""}
         <div class="summary-row total"><span>Total</span><span>${formatMoney(total)}</span></div>
         <a href="checkout.html" class="btn btn-primary btn-lg" style="width:100%;margin-top:12px">Proceed to checkout</a>
         <a href="shop.html" class="btn btn-ghost" style="width:100%;margin-top:8px">Continue shopping</a>
-        <p class="form-hint" style="margin-top:12px">Delivery within Karatina is ${formatMoney(STORE.shippingFee)}. Pickup at the shop is always free.</p>
+        <p class="form-hint" style="margin-top:12px">Delivery within Karatina is ${formatMoney(STORE.shippingFee)} on orders over ${formatMoney(STORE.minDeliveryOrder)}. Pickup at the shop is always free.</p>
       </div>
     </div>`;
 
